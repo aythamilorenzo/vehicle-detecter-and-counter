@@ -1,52 +1,57 @@
-# Detector y contador de vehículos (OpenCV) 🚗🛣️
+**Language:** [English](README.md) | [Español](README.es.md)
+
+# Vehicle Detector and Counter (OpenCV) 🚗🛣️
 
 ![OpenCV + Python](https://img.shields.io/badge/OpenCV-Python%203.13-blue?logo=opencv)
 
-Este proyecto consiste en un sistema de visión artificial capaz de detectar y contar vehículos que circulan por una autopista, diferenciando el conteo por carriles. Ha sido desarrollado para la asignatura **Fundamentos de Sistemas Inteligentes (FSI)** en el Grado de Ciencia e Ingeniería de Datos de la **ULPGC**.
+This project is a computer vision system that detects and counts vehicles travelling along a highway, keeping a separate count per lane. It was developed for the **Fundamentos de Sistemas Inteligentes (FSI)** course in the Data Science and Engineering degree at **ULPGC**.
 
-## 📌 Descripción
-El programa procesa un flujo de vídeo y utiliza técnicas de procesamiento digital de imágenes para identificar el movimiento, rastrear los vehículos y registrar cuántos cruzan líneas de detección específicas configuradas para tres carriles distintos.
+## 📝 Description
+The program processes a video stream and uses digital image processing techniques to identify motion, track the vehicles and record how many cross the specific detection lines configured for three different lanes.
 
-## 🚀 Demostración en Vivo
-Mira el sistema en acción detectando y contando vehículos en tiempo real:
+## 🚀 Live Demo
+Watch the system in action detecting and counting vehicles in real time:
 
-![Demo del Contador de Vehículos](App/demoapp.gif)
+![Vehicle Counter Demo](App/demoapp.gif)
 
-## 🚀 Características
-* **Detección de Movimiento:** Utiliza el sustractor de fondo `MOG2` para aislar objetos en movimiento.
-* **Procesamiento Morfológico:** Aplicación de filtros para eliminar ruido y mejorar la precisión de los contornos.
-* **Lógica de Conteo:** Sistema basado en el seguimiento del centroide del vehículo para evitar dobles conteos.
-* **Multicarril:** Configuración independiente para 3 carriles con visualización de datos en tiempo real.
+## ✨ Features
+* **Motion Detection:** Uses the `MOG2` background subtractor to isolate moving objects.
+* **Morphological Processing:** Filter application to remove noise and improve contour accuracy.
+* **Counting Logic:** Based on tracking the vehicle centroid to avoid double counting.
+* **Multi-lane:** Independent configuration for 3 lanes with real-time data display.
 
-## 🛠️ Tecnologías Utilizadas
+## 🛠️ Technologies Used
 * **Python 3.x**
-* **OpenCV:** Para el procesamiento de vídeo y visión artificial.
-* **NumPy:** Para el manejo eficiente de matrices y cálculos de distancia euclidiana.
+* **OpenCV:** For video processing and computer vision.
+* **NumPy:** For efficient matrix handling and euclidean distance calculations.
 
-## 📂 Estructura del Repositorio
+## 📂 Repository Structure
 ```text
 .
 ├── App/
-│   ├── app.py           # Script principal del programa
-│   └── trafico01.mp4    # Vídeo de muestra para procesamiento
-└── README.md            # Documentación del proyecto
+│   ├── app.py           # Main script of the program
+│   └── trafico01.mp4    # Sample video for processing
+└── README.md            # Project documentation
 
 ```
-## ⚙️ Funcionamiento
-1. **Sustracción de fondo:** Se genera una máscara binaria de los objetos en movimiento.
-2. **Detección de Contornos:** Se identifican los "blobs" que superan un área mínima definida para ser considerados vehículos.
-3. **Clase Coche:** Cada detección se instancia como un objeto con propiedades de posición y centro.
-4. **Validación de Cruce:** Si el centro del vehículo entra en el rango de coordenadas de una línea de carril, se incrementa el contador correspondiente.
+## ⚙️ How It Works
+1. **Background subtraction:** A binary mask of the moving objects is generated.
+2. **Contour Detection:** The "blobs" that exceed a minimum defined area to be considered vehicles are identified.
+3. **Car Class:** Each detection is instantiated as an object with position and centre properties.
+4. **Cross Validation:** If the vehicle centre enters the coordinate range of a lane line, the corresponding counter is incremented.
 
-## 🔧 Instalación y Uso
-1. **Clona el repositorio:**
+## 🔧 Installation and Usage
+1. **Clone the repository:**
    ```bash
-   git clone [https://github.com/aythamilorenzo/Contador-vehiculos-FSI-ULPGC.git](https://github.com/aythamilorenzo/Contador-vehiculos-FSI-ULPGC.git)
-  
-2. **Instala las dependencias necesarias:**
+   git clone https://github.com/aythamilorenzo/detector-contador-de-vehiculos.git
+   ```
+
+2. **Install the required dependencies:**
    ```bash
    pip install opencv-python numpy
+   ```
 
-3. **Ejecuta la aplicación:**
+3. **Run the application:**
    ```bash
    python App/app.py
+   ```
